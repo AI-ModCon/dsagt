@@ -1,7 +1,7 @@
 # DSAgt
 
 Documentation: **https://ai-modcon.github.io/dsagt**: quick start, capability pages, and use-case walkthroughs.
-
+Tutorial: **https://github.com/AI-ModCon/dsagt-hands-on**: Quick and comprehensive hands on introduction.
 <!-- md-shared:intro:start -->
 **D**ata**S**mith **Ag**en**t**, an AI-assisted data pipeline builder.
 
