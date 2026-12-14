@@ -1213,6 +1213,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#agentic-coding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1361,6 +1372,17 @@
     <span class="md-ellipsis">
       
         Pull requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releases
       
     </span>
   </a>
@@ -1559,6 +1581,29 @@ site with <code>--strict</code> on every PR and deploys it to GitHub Pages from 
 <li><code>ruff check</code>, <code>black --check</code>, and the unit suite pass before review.</li>
 <li>This is pre-1.0 code: prefer clean removal over a compatibility shim.</li>
 </ul>
+<h2 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h2>
+<p>A release is a tag on <code>main</code>, named by the bare version (<code>0.3.1</code>, not
+<code>v0.3.1</code>). A fix users need gets a patch release as soon as it merges.</p>
+<ol>
+<li>A pull request into <code>main</code> sets <code>__version__</code> in <code>src/dsagt/__init__.py</code> to
+   the new version and moves the changelog's Unreleased section under
+   <code>## [&lt;version&gt;] - &lt;date&gt;</code>, with a compare link at the bottom of the file.</li>
+<li>Once it merges, tag the merged commit and push the tag:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>git<span class="w"> </span>tag<span class="w"> </span><span class="m">0</span>.3.1
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span><span class="m">0</span>.3.1
+</code></pre></div>
+<ol>
+<li>The release workflow (<code>.github/workflows/release.yml</code>) runs CI, then checks
+   that the tag is on <code>main</code>, that it matches <code>__version__</code>, and that
+   <code>CHANGELOG.md</code> has a section for it. It publishes the package to PyPI and
+   makes the GitHub release, with that changelog section as the notes.</li>
+</ol>
+<p>A failed check publishes nothing. Delete the tag
+(<code>git push origin :refs/tags/0.3.1</code> and <code>git tag -d 0.3.1</code>), fix the cause in
+a pull request, and tag again. A version on PyPI is permanent: a broken
+release is fixed by the next patch release, never by reusing its number.</p>
 <h2 id="agentic-coding">Agentic coding<a class="headerlink" href="#agentic-coding" title="Permanent link">&para;</a></h2>
 <p><code>CLAUDE.md</code> at the repository root is the contract an agent works to here:
 what the project is, the commands, the glossary, and the invariants. How the
@@ -1628,7 +1673,7 @@ memory design. <code>CLAUDE.md</code> holds the glossary and the invariants, for
 <p><strong>Agent command not found.</strong> The agent CLI is not installed or is not on PATH;
 see the <a href="https://ai-modcon.github.io/dsagt/#supported-agents">supported agents</a>.</p>
 <p><strong>MCP server not connecting.</strong> Confirm the entry point resolves:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>run<span class="w"> </span>which<span class="w"> </span>dsagt-server
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>run<span class="w"> </span>which<span class="w"> </span>dsagt-server
 </code></pre></div>
 <p>If it is missing, reinstall:
 <code>pip install --force-reinstall "git+https://github.com/AI-ModCon/dsagt.git"</code>.</p>
