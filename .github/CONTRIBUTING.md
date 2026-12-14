@@ -122,6 +122,32 @@ uv run mkdocs build --strict    # what CI runs
 - `ruff check`, `black --check`, and the unit suite pass before review.
 - This is pre-1.0 code: prefer clean removal over a compatibility shim.
 
+## Releases
+
+A release is a tag on `main`, named by the bare version (`0.3.1`, not
+`v0.3.1`). A fix users need gets a patch release as soon as it merges.
+
+1. A pull request into `main` sets `__version__` in `src/dsagt/__init__.py` to
+   the new version and moves the changelog's Unreleased section under
+   `## [<version>] - <date>`, with a compare link at the bottom of the file.
+2. Once it merges, tag the merged commit and push the tag:
+
+   ```bash
+   git switch main && git pull
+   git tag 0.3.1
+   git push origin 0.3.1
+   ```
+
+3. The release workflow (`.github/workflows/release.yml`) runs CI, then checks
+   that the tag is on `main`, that it matches `__version__`, and that
+   `CHANGELOG.md` has a section for it. It publishes the package to PyPI and
+   makes the GitHub release, with that changelog section as the notes.
+
+A failed check publishes nothing. Delete the tag
+(`git push origin :refs/tags/0.3.1` and `git tag -d 0.3.1`), fix the cause in
+a pull request, and tag again. A version on PyPI is permanent: a broken
+release is fixed by the next patch release, never by reusing its number.
+
 ## Agentic coding
 
 `CLAUDE.md` at the repository root is the contract an agent works to here:
