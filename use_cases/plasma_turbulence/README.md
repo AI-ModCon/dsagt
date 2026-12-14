@@ -43,7 +43,7 @@ for the variable reference. Representative cases:
 ## Prerequisites
 
 - DSAgt installed with the `plasma-turbulence` extra
-  (`pip install "dsagt[plasma-turbulence] @ git+https://github.com/AI-ModCon/dsagt.git"`),
+  (`pip install "dsagt[plasma-turbulence]"`),
   which installs `adios2`.
 - An agent platform installed and **already authenticated**.
 - An XGC case directory of your own (the KSTART case in the table above is the

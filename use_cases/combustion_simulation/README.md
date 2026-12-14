@@ -44,7 +44,7 @@ Folder contents:
 ## Prerequisites
 
 - DSAgt installed with the `combustion-simulation` extra
-  (`pip install "dsagt[combustion-simulation] @ git+https://github.com/AI-ModCon/dsagt.git"`),
+  (`pip install "dsagt[combustion-simulation]"`),
   which installs `h5py`.
 - An agent platform installed and authenticated.
 

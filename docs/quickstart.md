@@ -6,7 +6,7 @@ This guide walks through knowledge ingest, code registration, provenance, and ex
 
 ```bash
 # Install (Python 3.13, or any 3.12 or later)
-pip install "git+https://github.com/AI-ModCon/dsagt.git"
+pip install dsagt
 
 # Fetch the sample files and set a convenience variable for the prompts below
 curl -sL https://github.com/AI-ModCon/dsagt/archive/refs/heads/main.tar.gz \

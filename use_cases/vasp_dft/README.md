@@ -47,7 +47,7 @@ Folder contents:
 ## Prerequisites
 
 - DSAgt installed with the `vasp-dft` extra
-  (`pip install "dsagt[vasp-dft] @ git+https://github.com/AI-ModCon/dsagt.git"`),
+  (`pip install "dsagt[vasp-dft]"`),
   which installs `pymatgen`; both converters use `pymatgen.io.vasp`.
 - An agent platform installed and **already authenticated**.
 - Git, for the catalog clone.
