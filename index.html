@@ -493,6 +493,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1222,6 +1239,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1261,7 +1295,7 @@
 <p><strong>D</strong>ata<strong>S</strong>mith <strong>Ag</strong>en<strong>t</strong>, an AI-assisted data pipeline builder.</p>
 <p><img alt="DSAgt architecture" src="assets/overview.png" /></p>
 <p>DSAgt connects an MCP-compatible AI coding agent to code registration, a semantic knowledge base, skills discovery and creation, execution provenance, and observability infrastructure. It exposes these capabilities to a user's existing agent CLI or VS Code extension (Claude Code, OpenCode, Codex, and others).</p>
-<p><strong>Prerequisites:</strong> Python 3.12 or later (CI tests 3.12 and 3.13) and one of the agent platforms below, installed and authenticated against the LLM provider you intend to use.</p>
+<p><strong>Prerequisites:</strong> Python 3.12 or later (CI tests 3.12 and 3.13) and one of the agent platforms below, installed and authenticated against the LLM provider you intend to use. On Windows, see <a href="#windows">Windows</a> for what differs.</p>
 <!-- md-shared:agents:start -->
 <table>
 <thead>
@@ -1322,6 +1356,40 @@
 <blockquote>
 <p>Pin to a specific release: e.g. <code>pip install "dsagt==&lt;version&gt;"</code>, with the versions listed in the <a href="https://github.com/AI-ModCon/dsagt/blob/main/CHANGELOG.md">changelog</a>. To run unreleased code from <code>main</code>, install <code>"git+https://github.com/AI-ModCon/dsagt.git"</code>.</p>
 </blockquote>
+<h3 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h3>
+<p>DSAgt runs natively on Windows 10 and 11 (x64); WSL is not required. Everything below is typed in PowerShell.</p>
+<p><strong>1. Prerequisites.</strong> Python 3.12 or 3.13, Git for Windows, and an agent CLI. With <a href="https://learn.microsoft.com/windows/package-manager/winget/">winget</a> (skip what you already have):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">winget</span> <span class="n">install</span> <span class="n">Python</span><span class="p">.</span><span class="n">Python</span><span class="p">.</span><span class="n">3</span><span class="p">.</span><span class="n">12</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">winget</span> <span class="n">install</span> <span class="n">Git</span><span class="p">.</span><span class="n">Git</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">winget</span> <span class="n">install</span> <span class="n">Anthropic</span><span class="p">.</span><span class="n">ClaudeCode</span>
+</code></pre></div>
+<p>Open a <strong>new</strong> PowerShell window afterwards, so the new programs are on <code>PATH</code>, and sign in to the agent once:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">claude</span> <span class="p">-</span><span class="n">-version</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">claude</span>            <span class="c"># follow the browser prompt to sign in, then /exit</span>
+</code></pre></div>
+<p>A winget install of Claude Code does not update itself; run <code>winget upgrade Anthropic.ClaudeCode</code> from time to time. The other install routes in the <a href="https://code.claude.com/docs/en/setup">Claude Code setup guide</a> (<code>irm https://claude.ai/install.ps1 | iex</code>, or npm) work as well.</p>
+<p><strong>2. Install DSAgt</strong> into a virtual environment and activate it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="nv">$HOME</span><span class="p">\.</span><span class="n">venvs</span><span class="p">\</span><span class="n">dsagt</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">&amp;</span> <span class="nv">$HOME</span><span class="p">\.</span><span class="n">venvs</span><span class="p">\</span><span class="n">dsagt</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">dsagt</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">dsagt</span> <span class="p">-</span><span class="n">-version</span>
+</code></pre></div>
+<p>If PowerShell refuses to run <code>Activate.ps1</code>, allow scripts for that window with <code>Set-ExecutionPolicy -Scope Process Bypass</code> and run it again. Activation lasts for the window it was done in: every new PowerShell window needs the <code>Activate.ps1</code> line before <code>dsagt</code> is found.</p>
+<p><strong>3. Create and start a project:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">dsagt</span> <span class="n">init</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">dsagt</span> <span class="nb">start </span><span class="p">&lt;</span><span class="n">my-project</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Claude Code asks once whether to trust the project folder and whether to enable the <code>dsagt</code> MCP server from <code>.mcp.json</code>; answer yes to both. <code>/mcp</code> inside the session lists <code>dsagt</code> as connected.</p>
+<p>What differs from Linux and macOS:</p>
+<ul>
+<li><strong>Run <code>dsagt init</code> from PowerShell or Windows Terminal.</strong> Its menus need a real console; Git Bash's default terminal (mintty) is not one.</li>
+<li><strong>Git for Windows</strong> gives Claude Code its Bash tool (without it Claude Code falls back to PowerShell) and provides the Git Bash that <code>dsagt smoke-test</code>, a bash script, runs under. WSL's <code>bash.exe</code> is never used.</li>
+<li><strong>Keep projects out of other <code>uv</code> projects.</strong> The agent starts the server with <code>uv run dsagt-server</code>; in a directory under a repository that has its own <code>pyproject.toml</code>, <code>uv</code> runs that repository's environment instead, and on Windows it can fail partway through replacing files that are in use. The default location, <code>~\dsagt-projects</code>, is safe.</li>
+<li><strong>Skills are linked with directory junctions</strong> when the account cannot create symlinks (no Developer Mode, not elevated). A junction behaves like the symlink used elsewhere; if neither can be made (a project on a network share), the skill is copied and the copy is refreshed at every <code>dsagt init</code>, <code>dsagt start</code>, and skill change.</li>
+<li><strong>Registered commands are stored with forward slashes</strong> (<code>python skills/x/scripts/y.py</code>), which Git Bash, PowerShell and Python all accept. <code>python3</code> in a command is run as <code>python</code>, since a Windows environment has no <code>python3</code>.</li>
+<li><strong>Reconstructed pipelines are bash scripts</strong> (<code>reconstruct_pipeline</code>), written with LF line ends; run them under Git Bash, or ask for the Snakemake format.</li>
+<li><strong>Stop the agent before deleting or moving a project.</strong> Windows does not let <code>dsagt rm</code> or <code>dsagt mv</code> remove files that a running <code>dsagt-server</code> has open.</li>
+</ul>
 <p>For a development install from a clone, see the <a href="developer/">Developer Guide</a>.</p>
 <h2 id="capabilities">Capabilities<a class="headerlink" href="#capabilities" title="Permanent link">&para;</a></h2>
 <table>
