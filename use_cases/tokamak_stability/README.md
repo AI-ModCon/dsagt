@@ -35,7 +35,7 @@ Sanchez-Villar (PPPL). The session below has been tested with Claude Code.
 ## Prerequisites
 
 - DSAgt installed with the `tokamak-stability` extra
-  (`pip install "dsagt[tokamak-stability] @ git+https://github.com/AI-ModCon/dsagt.git"`),
+  (`pip install "dsagt[tokamak-stability]"`),
   which installs `h5py` and `matplotlib`; `numpy` is a dsagt dependency.
 - An agent platform installed and **already authenticated**.
 - The [fusion-io](https://github.com/nferraro/fusion-io) library and its Python

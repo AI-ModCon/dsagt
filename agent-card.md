@@ -372,7 +372,7 @@ Tested Use cases include:
 
 ```bash
 # For use:
-pip install "git+https://github.com/AI-ModCon/dsagt.git"
+pip install dsagt
 
 # For development:
 git clone https://github.com/AI-ModCon/dsagt.git

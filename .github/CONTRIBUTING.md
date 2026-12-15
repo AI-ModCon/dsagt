@@ -210,7 +210,7 @@ uv run which dsagt-server
 ```
 
 If it is missing, reinstall:
-`pip install --force-reinstall "git+https://github.com/AI-ModCon/dsagt.git"`.
+`pip install --force-reinstall dsagt`.
 
 ## AI/LLM-assisted contributions
 

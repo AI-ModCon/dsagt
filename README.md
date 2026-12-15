@@ -30,8 +30,8 @@ DSAgt connects an MCP-compatible AI coding agent to code registration, a semanti
 ```bash
 python3.13 -m venv ~/.venvs/dsagt          # or: conda create -n dsagt python=3.13 && conda activate dsagt
 source ~/.venvs/dsagt/bin/activate         # (Windows venv: ~\.venvs\dsagt\Scripts\activate)
-pip install "git+https://github.com/AI-ModCon/dsagt.git"
-dsagt --version                            # 0.2.1
+pip install dsagt
+dsagt --version                            # the installed release
 ```
 
 This puts the `dsagt` CLI on your PATH. Create your first project. `dsagt init` is interactive (it prompts for the agent platform, project location, packaged knowledge collections, and skill sources) and sets up the knowledge base on first run:
@@ -51,10 +51,10 @@ With a VS Code agent extension, open the folder as a project in VS Code and star
 To upgrade later, reinstall; re-running `dsagt init` reconfigures an existing project in place:
 
 ```bash
-pip install --upgrade "git+https://github.com/AI-ModCon/dsagt.git"
+pip install --upgrade dsagt
 ```
 
-> Pin to a specific release: e.g. `pip install "git+https://github.com/AI-ModCon/dsagt.git@0.2.0"`.
+> Pin to a specific release: e.g. `pip install "dsagt==<version>"`, with the versions listed in the [changelog](https://github.com/AI-ModCon/dsagt/blob/main/CHANGELOG.md). To run unreleased code from `main`, install `"git+https://github.com/AI-ModCon/dsagt.git"`.
 <!-- md-shared:install:end -->
 
 ## Quick Start
