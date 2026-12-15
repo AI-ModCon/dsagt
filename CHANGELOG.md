@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
 ### Added
 
 - **Native Windows support.** `dsagt`, `dsagt-server` and `dsagt-run` run on
@@ -427,6 +429,7 @@ rebuild-not-migrate, and no project data changes:
   generation, MLflow/OTel observability, the tool/skill registry, execution
   provenance, and explicit + episodic memory.
 
+[0.4.0]: https://github.com/AI-ModCon/dsagt/compare/0.3.1...0.4.0
 [0.3.1]: https://github.com/AI-ModCon/dsagt/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/AI-ModCon/dsagt/compare/0.2.1...0.3.0
 [0.2.1]: https://github.com/AI-ModCon/dsagt/compare/0.2.0...0.2.1
