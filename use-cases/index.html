@@ -1237,7 +1237,7 @@ needs are present.</p>
 <p>Dependencies follow one rule per kind. Python packages from PyPI that a walkthrough
 needs are an extra of dsagt named after the walkthrough (<code>vasp-dft</code>,
 <code>combustion-simulation</code>, <code>tokamak-stability</code>, <code>plasma-turbulence</code>), so
-<code>pip install "dsagt[&lt;use-case&gt;] @ git+https://github.com/AI-ModCon/dsagt.git"</code>
+<code>pip install "dsagt[&lt;use-case&gt;]"</code>
 installs them with dsagt (<code>uv sync --all-extras</code> in a checkout). Anything else (conda-only tools, libraries built
 from source) is installed by the use case's <code>scripts/setup_env.sh</code> into
 <code>~/dsagt-projects/.tools/&lt;use-case&gt;/</code>, a shared tools directory beside the projects;

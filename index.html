@@ -1306,8 +1306,8 @@
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3.13<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/.venvs/dsagt<span class="w">          </span><span class="c1"># or: conda create -n dsagt python=3.13 &amp;&amp; conda activate dsagt</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">source</span><span class="w"> </span>~/.venvs/dsagt/bin/activate<span class="w">         </span><span class="c1"># (Windows venv: ~\.venvs\dsagt\Scripts\activate)</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;git+https://github.com/AI-ModCon/dsagt.git&quot;</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>dsagt<span class="w"> </span>--version<span class="w">                            </span><span class="c1"># 0.2.1</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>dsagt
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>dsagt<span class="w"> </span>--version<span class="w">                            </span><span class="c1"># the installed release</span>
 </code></pre></div>
 <p>This puts the <code>dsagt</code> CLI on your PATH. Create your first project. <code>dsagt init</code> is interactive (it prompts for the agent platform, project location, packaged knowledge collections, and skill sources) and sets up the knowledge base on first run:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>dsagt<span class="w"> </span>init<span class="w">                      </span><span class="c1"># interactive; pick agent, collections, sources</span>
@@ -1317,10 +1317,10 @@
 </code></pre></div>
 <p>With a VS Code agent extension, open the folder as a project in VS Code and start the agent; <code>dsagt init</code> has already written the dsagt MCP server into the agent's native config (for Claude, the project's <code>.mcp.json</code>).</p>
 <p>To upgrade later, reinstall; re-running <code>dsagt init</code> reconfigures an existing project in place:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span><span class="s2">&quot;git+https://github.com/AI-ModCon/dsagt.git&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>dsagt
 </code></pre></div>
 <blockquote>
-<p>Pin to a specific release: e.g. <code>pip install "git+https://github.com/AI-ModCon/dsagt.git@0.2.0"</code>.</p>
+<p>Pin to a specific release: e.g. <code>pip install "dsagt==&lt;version&gt;"</code>, with the versions listed in the <a href="https://github.com/AI-ModCon/dsagt/blob/main/CHANGELOG.md">changelog</a>. To run unreleased code from <code>main</code>, install <code>"git+https://github.com/AI-ModCon/dsagt.git"</code>.</p>
 </blockquote>
 <p>For a development install from a clone, see the <a href="developer/">Developer Guide</a>.</p>
 <h2 id="capabilities">Capabilities<a class="headerlink" href="#capabilities" title="Permanent link">&para;</a></h2>
