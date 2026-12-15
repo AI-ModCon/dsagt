@@ -6,7 +6,7 @@ AI-assisted data pipeline builder for MCP-compatible agents.
 
 # Single source of truth for the package version: pyproject.toml reads this
 # via `[tool.setuptools.dynamic] version = {attr = "dsagt.__version__"}`.
-__version__ = "0.2.1"
+__version__ = "0.3.1"
 
 # Cap the CPU thread count for the embedding and tokenization libraries
 # before any heavy import.  onnxruntime and numpy+MKL default to every
