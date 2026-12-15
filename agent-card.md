@@ -31,14 +31,15 @@ developed_by:
 provider:
   name: DOE AI ModCon Base Data Team (DOE Genesis Mission)
   url: https://github.com/AI-ModCon/dsagt
-version: '0.2.1'
-last_updated: '2026-10-09'
+version: '0.3.1'
+last_updated: '2026-12-14'
 documentation_url: https://ai-modcon.github.io/dsagt/
 io_contract:
   input_modes:
     - text/plain
   output_modes:
     - text/plain
+    - application/json
   modalities: []
   task_tags: []
 relationships: []
@@ -85,7 +86,7 @@ agent_card:
   provider:
     organization: "DOE AI ModCon Base Data Team (DOE Genesis Mission)"
     url: "https://github.com/AI-ModCon/dsagt"
-  version: "0.2.1"
+  version: "0.3.1"
   documentation_url: "https://ai-modcon.github.io/dsagt/"
   protocol_version: "N/A"  # DSAgt extends existing agent CLIs via MCP; it is not itself an A2A service
   preferred_transport: "stdio"
@@ -168,7 +169,7 @@ Extensions:
 
 DSAgt is an AI-assisted data pipeline builder. It connects an MCP-compatible agent CLI (Claude Code, Goose, Codex, opencode, or Cline) to code registration, a semantic knowledge base, skill discovery, execution provenance, and observability infrastructure — without modifying the agent itself.
 
-*Last Updated*: **2026-09-21**
+*Last Updated*: **2026-12-14**
 
 ## Developed by
 
@@ -188,6 +189,8 @@ See https://github.com/AI-ModCon/dsagt/graphs/contributors for full list.
 
 ## Agent Changelog
 
++ **2026-12-14** v0.3.1: first release on PyPI (`pip install dsagt`); `datacard-generator` installs again with upstream `linkml-validate`; `dsagt init` installs the base skills' latest upstream version; `~` expands in project paths; dsagt sets no MLflow active model
++ **2026-09-25** v0.3.0: execution in the user's environment only through `dsagt-run` (`run_command`, `read_file`, `http_request`, and `install_dependencies` removed); codes and skills share `skills/`; file hashes in every record; `readiness_reports` tool; the AI-readiness check on by default; `datacard-generator` a base skill; shared MLflow tracking server and experiment naming
 + **2026-09-11** v0.2.1 — base skills (`skill-creator`, `aidrin`) installed from their upstream repositories at init; the readiness assessment wraps every `aidrin` call with `dsagt-run`; the server opens only the project KB; every dependency a range; Intel Mac support dropped
 + **2026-07-08** v0.2.0 — single merged `dsagt-server` (20 tools); serverless SQLite MLflow store (no ports, no OTel, no proxy); external skill catalogs; proxy-free agent-transcript trace pipeline + opt-in episodic memory; registered executables are **codes** (skill-standard dirs), natively discoverable as soon as they are added; `dsagt traces` viewer
 + **2026-06-30** initial public version (v0.1.0)

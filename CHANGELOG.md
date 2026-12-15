@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-14
+
+The first release published to PyPI: `pip install dsagt`.
+
 ### Fixed
 
 - **`datacard-generator` installs cleanly again.** Upstream replaced
@@ -17,6 +21,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **`dsagt init` installs the base skills' latest upstream version.** Each
   init re-fetches the source instead of reusing a cached clone indefinitely;
   offline, it installs from the cache with a warning.
+- **`dsagt init --location` and `dsagt mv` expand `~`.** A path such as
+  `~/myproj` made a literal `~` folder in the current directory; it now
+  resolves to the home directory.
+- dsagt sets no MLflow active model. An MLflow LoggedModel records the
+  version of the application under evaluation, and MLflow attaches the active
+  one to everything the thread logs. `init_tracing` and `MLflowSink.write` set
+  a LoggedModel for the dsagt release, which is not what is evaluated, so
+  metrics logged afterwards in the same thread were attributed to dsagt, and
+  failed with `FOREIGN KEY constraint failed` in a store without that model.
+  The trace table's *Version* column is empty; the `dsagt.version` metadata on
+  every trace records the release.
+
+## [0.3.0] - 2026-09-25
+
+The package tagged `0.3.0` reports version `0.2.1`: `__version__` was not
+raised when the tag was made.
 
 ### Added
 
@@ -185,14 +205,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `token`, …) redacted and common credential shapes inside strings (`Bearer …`,
   `?api_key=…`) masked; an `http_request` bearer token or a whole `read_file`
   payload was previously written verbatim into `mlflow.db`.
-- dsagt sets no MLflow active model. An MLflow LoggedModel records the
-  version of the application under evaluation, and MLflow attaches the active
-  one to everything the thread logs. `init_tracing` and `MLflowSink.write` set
-  a LoggedModel for the dsagt release, which is not what is evaluated, so
-  metrics logged afterwards in the same thread were attributed to dsagt, and
-  failed with `FOREIGN KEY constraint failed` in a store without that model.
-  The trace table's *Version* column is empty; the `dsagt.version` metadata on
-  every trace records the release.
 
 ## [0.2.1] - 2026-09-11
 
@@ -403,6 +415,8 @@ rebuild-not-migrate, and no project data changes:
   generation, MLflow/OTel observability, the tool/skill registry, execution
   provenance, and explicit + episodic memory.
 
+[0.3.1]: https://github.com/AI-ModCon/dsagt/compare/0.3.0...0.3.1
+[0.3.0]: https://github.com/AI-ModCon/dsagt/compare/0.2.1...0.3.0
 [0.2.1]: https://github.com/AI-ModCon/dsagt/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/AI-ModCon/dsagt/compare/0.1.0...0.2.0
 [0.1.0]: https://github.com/AI-ModCon/dsagt/releases/tag/0.1.0
